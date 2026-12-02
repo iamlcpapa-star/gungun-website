@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music - For Gungun</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .music-player {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-icon {
+            font-size: 3rem;
+            color: #ffd700;
+        }
+
+        .audio-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #ffd700;
+        }
+
+        .audio-info p {
+            margin: 0;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .playlist {
+            margin-top: 2rem;
+        }
+
+        .playlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .playlist-number {
+            background: #ffd700;
+            color: var(--dark-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .lyrics-box {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        blockquote {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-left: 6px solid #ffd700;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lyrics-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="back-btn">← Back</a>
+            <div class="logo">❤️ For Gungun</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="messages.html">Messages</a></li>
+                <li><a href="music.html" class="active">Music</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Our Soundtrack</h1>
+        <p>Songs for every moment we share</p>
+    </section>
+
+    <div class="page-content">
+        <div class="card-section">
+            <h2>🎵 Our First Dance</h2>
+            <p>The song that started it all</p>
+
+            <div class="audio-player">
+                <div class="audio-icon">🎶</div>
+                <div class="audio-info">
+                    <h3>Our Love</h3>
+                    <p>Our song - the beginning of our melody together</p>
+                </div>
+            </div>
+
+            <div class="audio-player">
+                <div class="audio-icon">🎧</div>
+                <div class="audio-info">
+                    <h3>Our Playlist</h3>
+                    <p>Our special songs together</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>💖 Wedding Day Music</h2>
+            <p>Songs we'll dance to forever</p>
+
+            <div class="audio-player">
+                <div class="audio-icon">🎻</div>
+                <div class="audio-info">
+                    <h3>Our Processional</h3>
+                    <p>"A Thousand Years" - For our processional</p>
+                    <p class="audio-note">When I see you for the first time in my wedding dress</p>
+                </div>
+            </div>
+
+            <div class="audio-player">
+                <div class="audio-icon">🎹</div>
+                <div class="audio-info">
+                    <h3>First Dance</h3>
+                    <p>"All of Me" - Our forever dance</p>
+                    <p class="audio-note">Slow dancing as husband and wife</p>
+                </div>
+            </div>
+
+            <div class="audio-player">
+                <div class="audio-icon">🎸</div>
+                <div class="audio-info">
+                    <h3>Celebration Song</h3>
+                    <p>"Shut Up and Dance" - Our party starter</p>
+                    <p class="audio-note">When we finally get to dance the night away</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>🌙 Midnight Melodies</h2>
+            <p>Songs for our quiet moments</p>
+
+            <div class="playlist">
+                <div class="playlist-item">
+                    <span class="playlist-number">1</span>
+                    <span class="playlist-song">"Better Together" - Jack Johnson</span>
+                    <span class="playlist-time">3:27</span>
+                </div>
+                <div class="playlist-item">
+                    <span class="playlist-number">2</span>
+                    <span class="playlist-song">"All I Want" - Kodaline</span>
+                    <span class="playlist-time">4:12</span>
+                </div>
+                <div class="playlist-item">
+                    <span class="playlist-number">3</span>
+                    <span class="playlist-song">"You Are the Reason" - Calum Scott</span>
+                    <span class="playlist-time">3:35</span>
+                </div>
+                <div class="playlist-item">
+                    <span class="playlist-number">4</span>
+                    <span class="playlist-song">"I Choose You" - Seth Meyers</span>
+                    <span class="playlist-time">3:05</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>💌 Lyrics I Love</h2>
+            <p>Words that speak my heart</p>
+
+            <div class="lyrics-box">
+                <blockquote>
+                    <p class="lyrics-quote">"You are my dream come true<br>
+                    You are everything I need<br>
+                    You are my everything<br>
+                    And I choose you"</p>
+                    <footer class="lyrics-author">— Words for Gungun</footer>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ for my forever Gungun</p>
+    </footer>
+
+    <style>
+        .music-player {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-icon {
+            font-size: 3rem;
+            color: #ffd700;
+        }
+
+        .audio-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #ffd700;
+        }
+
+        .audio-info p {
+            margin: 0;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .playlist {
+            margin-top: 2rem;
+        }
+
+        .playlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .playlist-number {
+            background: #ffd700;
+            color: var(--dark-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .lyrics-box {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        blockquote {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-left: 6px solid #ffd700;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lyrics-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

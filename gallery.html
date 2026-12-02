@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - For Gungun</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .photo-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 1rem;
+        }
+
+        .photo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 10px;
+            bottom: 20px;
+        }
+
+        .photo-container:hover .photo-caption {
+            opacity: 1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease;
+            opacity: 0;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .slide-nav button {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slide-nav button:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-5px);
+        }
+
+        .slide-nav .prev {
+            left: 0;
+        }
+
+        .slide-nav .next {
+            right: 0;
+        }
+
+        @media (max-width: 768px) {
+            .slide-caption {
+                font-size: 1.2rem;
+                padding: 10px;
+            }
+
+            .slide-nav button {
+                width: 30px;
+                height: 30px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="back-btn">← Back</a>
+            <div class="logo">❤️ For Gungun</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Our Gallery</h1>
+        <p>Memories filled with love for Gungun</p>
+    </section>
+
+    <div class="page-content">
+        <div class="card-section">
+            <h2>📸 Special Moments</h2>
+            <p>Every photo tells our story</p>
+
+            <div class="slideshow-container">
+                <div class="slideshow" id="slideshow">
+                    <div class="slide" style="background-image: url('images/photo1.jpg');"></div>
+                    <div class="slide-caption">Our First Meeting - The day our love story began</div>
+                    <span class="slide-nav prev" onclick="prevSlide()">❮</span>
+                    <span class="slide-nav next" onclick="nextSlide()">❯</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>📸 Photo Gallery</h2>
+            <p>Swipe through our beautiful moments together</p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="photo-container" onclick="showNote('photo1')">
+                        <img src="images/photo1.jpg" alt="Gungun Portrait 1">
+                        <div class="photo-caption">Our First Meeting - The day our love story began</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="photo-container" onclick="showNote('photo2')">
+                        <img src="images/photo2.jpg" alt="Gungun Portrait 2">
+                        <div class="photo-caption">Sunset Together - Watching the sunset with my favorite person</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="photo-container" onclick="showNote('photo3')">
+                        <img src="images/photo3.jpg" alt="Gungun Portrait 3">
+                        <div class="photo-caption">Candid Laughter - That genuine moment of pure joy together</div>
+                    </div>
+                </div>
+                <div class="photo-container" onclick="showNote('photo4')">
+                    <img src="images/photo4.jpg" alt="Gungun Portrait 4">
+                    <div class="photo-caption">Elegant Evening - When you looked absolutely stunning in your traditional attire</div>
+                </div>
+                <div class="photo-container" onclick="showNote('photo4')">
+                    <div class="photo-container" onclick="showNote('photo4')">
+                        <img src="images/photo4.jpg" alt="Gungun Portrait 4">
+                        <div class="photo-caption">Elegant Evening - When you looked absolutely stunning in your traditional attire</div>
+                    </div>
+                </div>
+                <div class="photo-container" onclick="showNote('photo5')">
+                    <img src="images/photo5.jpg" alt="Gungun Portrait 5">
+                    <div class="photo-caption">Beach Day - Our special day at the beach, holding hands</div>
+                </div>
+                <div class="photo-container" onclick="showNote('photo6')">
+                    <img src="images/photo6.jpg" alt="Gungun Portrait 6">
+                    <div class="photo-caption">City Lights - You shine brighter than any city light</div>
+                </div>
+                <div class="photo-container" onclick="showNote('photo7')">
+                    <img src="images/photo7.jpg" alt="Gungun Portrait 7">
+                    <div class="photo-caption">Our Special Moment - Just us, our love, and a beautiful memory</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>💎 Precious Memories</h2>
+
+            <div class="memory-wall">
+                <div class="memory-card">
+                    <h3>First Date</h3>
+                    <p>Our first coffee date where everything began</p>
+                </div>
+                <div class="memory-card">
+                    <h3>Hand-Holding Moment</h3>
+                    <p>The way your hand fits perfectly in mine</p>
+                </div>
+                <div class="memory-card">
+                    <h3>Goodnight Kisses</h3>
+                    <p>Every night ending with your sweet "goodnight"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>🌸 Future Dreams</h2>
+
+            <div class="dreams-list">
+                <div class="dream-item">
+                    <span class="dream-icon">🏖️</span>
+                    <p>Beach sunsets holding your hand</p>
+                </div>
+                <div class="dream-item">
+                    <span class="dream-icon">🎨</span>
+                    <p>Painting our love through the years</p>
+                </div>
+                <div class="dream-item">
+                    <span class="dream-icon">🎵</span>
+                    <p>Dancing to old songs in our kitchen</p>
+                </div>
+                <div class="dream-item">
+                    <span class="dream-icon">🌅</span>
+                    <p>Watching countless sunrises together</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ for my forever Gungun</p>
+    </footer>
+
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-container {
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 10px;
+            bottom: 20px;
+        }
+
+        .photo-container:hover .photo-caption {
+            opacity: 1;
+        }
+
+        .memory-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid #ffd700;
+        }
+
+        .memory-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+
+        .dreams-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .dream-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .dream-icon {
+            font-size: 1.8rem;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                slides[index].classList.add('active');
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            function prevSlide() {
+                const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+
+            // Auto-rotate slideshow
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+
+            // Initialize
+            showSlide(0);
+        });
+
+        // Personalized photo notes
+        const photoNotes = {
+            'photo1': 'Our First Meeting - The day our love story began. I knew right then that you were my forever person.',
+            'photo2': 'Sunset Together - Watching the sunset with my favorite person. Every moment with you feels like magic.',
+            'photo3': 'Candid Laughter - That genuine moment of pure joy together. I love how you laugh.',
+            'photo4': 'Elegant Evening - When you looked absolutely stunning in your traditional attire. You are breathtaking.',
+            'photo4': 'Elegant Evening - When you looked absolutely stunning in your traditional attire. You are breathtaking.',
+            'photo5': 'Beach Day - Our special day at the beach, holding hands. I'll never forget this day.',
+            'photo6': 'City Lights - You shine brighter than any city light. You are my everything.',
+            'photo7': 'Our Special Moment - Just us, our love, and a beautiful memory. I love you more with each passing day.'
+        };
+
+        function showNote(photoId) {
+            const note = photoNotes[photoId];
+            alert(note);
+        }
+
+        // Enhanced animation for slideshow
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                slides[index].classList.add('active');
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            function prevSlide() {
+                const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+
+            // Auto-rotate slideshow
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+
+            // Initialize
+            showSlide(0);
+        }
+    </script>
+</body>
+</html>

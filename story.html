@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - For Gungun</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 3rem;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            font-size: 1.2rem;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .timeline-content {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .timeline-content h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .timeline-content p {
+            line-height: 1.8;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffd700;
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            z-index: 2;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            top: 56px;
+            left: 23px;
+            width: 6px;
+            height: calc(100% - 60px);
+            background: rgba(255, 215, 0, 0.3);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                margin: 2rem 0;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 1.5rem;
+            }
+
+            .timeline-item:before,
+            .timeline-item:after {
+                position: static;
+                top: 0;
+                left: 20px;
+            }
+        }
+
+        .story-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .story-header h1 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        .story-header p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1.2s ease forwards 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="back-btn">← Back</a>
+            <div class="logo">❤️ For Gungun</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="story.html" class="active">Our Story</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="messages.html">Messages</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header story-header">
+        <h1>Our Beautiful Story</h1>
+        <p>Just 15-20 days together, but my heart already knows you're my forever</p>
+    </section>
+
+    <div class="page-content story-container">
+        <div class="card-section" id="storyTimeline">
+            <h2>📖 Our Journey - The Last 20 Days</h2>
+            <p>Every moment with you feels like a lifetime of love</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Day 1</div>
+                    <div class="timeline-content">
+                        <h3>The First Moment</h3>
+                        <p>Gungun, from the moment I met you, everything changed. Your name means "precious", and you truly are the most precious person I've ever known. I never imagined someone like you would walk into my life.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Day 7</div>
+                    <div class="timeline-content">
+                        <h3>First Conversations</h3>
+                        <p>Those long talks where we shared our dreams, fears, and everything in between. I realized I could talk to you for hours and never get enough.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Day 14</div>
+                    <div class="timeline-content">
+                        <h3>Cannot Live Without You</h3>
+                        <p>Just 14 days and I already can't imagine my life without you. Every thought, every smile, every heartbeat - it's all about you now. Gungun, you've become my everything.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Day 20</div>
+                    <div class="timeline-content">
+                        <h3>My Forever Love</h3>
+                        <p>20 days together and I love you more with each passing moment. I cannot live without you, my love. You are my world, my happiness, my everything. Forever yours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section" id="loveNotes">
+            <h2>💌 Messages for My Gungun</h2>
+            <p>Words I want you to always remember</p>
+
+            <div class="message-wall">
+                <div class="note">
+                    <p>"Just 20 days, but my heart already belongs to you forever."</p>
+                </div>
+                <div class="note">
+                    <p>"I cannot live without you, Gungun. You are my everything."</p>
+                </div>
+                <div class="note">
+                    <p>"Every moment with you is my favorite moment."</p>
+                </div>
+                <div class="note">
+                    <p>"You came into my life and made it beautiful."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ for my forever Gungun</p>
+    </footer>
+
+    <style>
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 3rem;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            font-size: 1.2rem;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .timeline-content {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .timeline-content h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .timeline-content p {
+            line-height: 1.8;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffd700;
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 2rem;
+            padding-left: 3rem;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            z-index: 2;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            top: 56px;
+            left: 23px;
+            width: 6px;
+            height: calc(100% - 60px);
+            background: rgba(255, 215, 0, 0.3);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                margin: 2rem 0;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 1.5rem;
+            }
+
+            .timeline-item:before,
+            .timeline-item:after {
+                position: static;
+                top: 0;
+                left: 20px;
+            }
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>
